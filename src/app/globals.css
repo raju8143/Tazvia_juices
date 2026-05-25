@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafaf9; /* Warm off-white */
+  --foreground: #1c1917; /* Dark stone */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  
+  --color-tazvia-orange: #ff7e5f;
+  --color-tazvia-mango: #ffb75e;
+  --color-tazvia-watermelon: #ff4e50;
+  --color-tazvia-kiwi: #8bc34a;
+  --color-tazvia-berry: #8e2de2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1c1917;
+    --foreground: #fafaf9;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 dark:bg-black/40 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+  .glass-card {
+    @apply bg-white/80 dark:bg-black/50 backdrop-blur-lg border border-white/30 dark:border-white/10 shadow-xl rounded-2xl;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #ff7e5f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4e50;
+}
